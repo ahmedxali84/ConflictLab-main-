@@ -115,7 +115,7 @@ with tab1:
 
     with card("agg_table"):
         st.markdown("**Aggregators**")
-        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
+        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True,
                      column_config={"g1·d": st.column_config.NumberColumn(format="%.3f"),
                                     "g2·d": st.column_config.NumberColumn(format="%.3f")})
 
@@ -186,7 +186,7 @@ with tab2:
         num = df.select_dtypes("number").columns
         df[num] = df[num].map(lambda v: float(f"{v:.3g}"))
         with card("table"):
-            st.dataframe(df, hide_index=True, width="stretch",
+            st.dataframe(df, hide_index=True, use_container_width=True,
                          column_config={c: st.column_config.NumberColumn(format="%.3g") for c in num})
 
 # ---------------------------------------------------------------- 3. saved results
@@ -197,11 +197,11 @@ with tab3:
         for col, png in zip(cols, pngs[i:i + 2]):
             with col, card(f"fig_{png.stem}"):
                 st.markdown(f"**{pretty(png.stem)}**")
-                st.image(str(png), width="stretch")
+                st.image(str(png), use_container_width=True)
                 st.caption(png.name)
     with card("csv"):
         st.markdown("**Result tables**")
         csv = st.selectbox("CSV", sorted(p.name for p in RESULTS.glob("*.csv")),
                            format_func=lambda n: f"{pretty(Path(n).stem)}  ({n})")
         if csv:
-            st.dataframe(pd.read_csv(RESULTS / csv), hide_index=True, width="stretch")
+            st.dataframe(pd.read_csv(RESULTS / csv), hide_index=True, use_container_width=True)
